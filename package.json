@@ -2,6 +2,7 @@
   "name": "pebble-spool",
   "author": "rootatoskr",
   "version": "1.5.2",
+  "license": "MIT",
   "keywords": ["pebble-app"],
   "private": true,
   "dependencies": {},

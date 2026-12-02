@@ -86,3 +86,7 @@ node --test tests/
   stops at 256 glyphs and most Cyrillic letters are missing.
 - The build prints a notice that `package.json` declares no `usesPermissions`.
   That is intended: the app uses neither the network nor location.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
