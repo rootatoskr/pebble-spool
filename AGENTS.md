@@ -108,6 +108,9 @@ resources/ - fonts and launcher icon
 tests/ - phone code tests (Node.js)
 package.json - metadata, platforms, AppMessage keys, resources
 CHANGELOG.md - version history
+LICENSE - MIT
+AGENTS.md, CLAUDE.md - instructions for the coding agent
+.github/ - README banner
 screenshots/ - .pbw and store materials, not in the repository
 ```
 
