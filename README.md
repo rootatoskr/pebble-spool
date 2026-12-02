@@ -1,8 +1,23 @@
-# pebble-spool
+![Spool – a cheat sheet on your wrist](.github/banner.png)
 
-Install from the Pebble appstore: https://apps.repebble.com/14817aa6769140bda8a8f80d
+# Spool – a cheat sheet on your wrist
 
-Spool, a watchapp for Pebble Time 2 (emery) that shows texts pasted on the phone.
+Paste any text on your phone and read it on your Pebble Time 2, without taking your
+phone out. Made for sneaking notes into classes and exams.
+
+- Up to 5 texts, up to 8000 bytes each, each with its own name
+- Texts are stored on the watch: no phone needed while reading
+- Scroll by screen or smoothly, 4 text sizes (hold Select)
+- Remembers where you stopped in every text
+- Short press of Select instantly returns to the watchface
+- Optional clock and inverted colors
+- Latin, Cyrillic and Norwegian letters
+- No accounts, no internet, no cloud
+
+Pebble Time 2 only.
+
+**[Get it in the Pebble appstore](https://apps.repebble.com/spool_14817aa6769140bda8a8f80d)**
+
 Written in C with the Pebble SDK; the phone side is PebbleKit JS.
 
 ## How it works
