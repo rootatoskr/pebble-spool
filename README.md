@@ -1,4 +1,4 @@
-![Spool – a cheat sheet on your wrist](.github/banner.png)
+![Spool – a cheat sheet on your wrist](.github/banner.jpg)
 
 # Spool – a cheat sheet on your wrist
 
@@ -14,17 +14,17 @@ phone out. Made for sneaking notes into classes and exams.
 - Latin, Cyrillic and Norwegian letters
 - No accounts, no internet, no cloud
 
-Pebble Time 2 only.
-
 **[Get it in the Pebble appstore](https://apps.repebble.com/spool_14817aa6769140bda8a8f80d)**
 
+Pebble Time 2 only. Current version – 1.5.2, history – in [CHANGELOG.md](CHANGELOG.md).
 Written in C with the Pebble SDK; the phone side is PebbleKit JS.
 
 ## How it works
 
 1. The settings page on the phone has five tabs, each with a name and a text field, and
    an Appearance block. Save sends what changed: the selected text, the appearance
-   settings or both. Clear removes the selected text.
+   settings or both. Clear removes the selected text; Clear and saving an empty text
+   ask first.
    The page is in English.
    A text that is on the watch but not on this phone (after reinstalling the phone app,
    for example) shows its name from the watch; Clear works for it, and saving a new text
@@ -33,18 +33,18 @@ Written in C with the Pebble SDK; the phone side is PebbleKit JS.
    nearby. The app starts with a menu of the stored texts, or with the text that was
    open when the app was left; only Back from the menu makes the next launch start
    with the menu.
-3. In a text, Up and Down scroll by screens and holding Select switches the text size
-   among the enabled ones (14, 18, 20, 24). A short Select press closes the app and
-   goes to the watchface; the next launch opens the same text. It is ignored for 700 ms
-   after the text appears, so a double press in the menu does not close the app. The place where reading
-   stopped is remembered for every text.
+3. In a text, Up and Down scroll by screens or smoothly, depending on the setting, and
+   holding Select switches the text size among the enabled ones (14, 18, 20, 24).
+   A short Select press closes the app and goes to the watchface; the next launch
+   opens the same text. It is ignored for 700 ms after the text appears, so a double
+   press in the menu does not close the app. The place where reading stopped is
+   remembered for every text.
 4. The appearance settings: whether the current time is shown at the top, which text
    sizes holding Select cycles through, the size of the names in the menu, inverted
    colors (white on black), and scrolling by screens or smoothly in small steps.
 
-Each text is limited to 8000 bytes of UTF-8 and its name to 32 bytes; without a name
-the first line of the text is used. Characters that the watch font does not have
-(emoji, for example) are replaced with "?".
+A name is limited to 32 bytes; without a name the first line of the text is used.
+Characters that the watch font does not have (emoji, for example) are replaced with "?".
 
 ## Building and running
 
@@ -72,7 +72,7 @@ node --test tests/
 - `src/c/settings.c` - the appearance settings and the text sizes
 - `src/c/text_window.c` - a text: scrolling, font sizes, progress, notices
 - `src/c/storage.c` - texts and settings in persistent storage, migration
-- `src/c/transfer.c` - receiving texts over AppMessage
+- `src/c/transfer.c` - receiving texts and settings over AppMessage, status messages
 - `src/pkjs/index.js` - sending texts, the copies in localStorage
 - `src/pkjs/sync.js` - which texts to send and in what order, message building
 - `src/pkjs/text.js` - text normalization, names, splitting into chunks
