@@ -1,4 +1,4 @@
-![Spool – a cheat sheet on your wrist](.github/banner.jpg)
+![Spool – a cheat sheet on your wrist](store/banner-720x320.png)
 
 # Spool – a cheat sheet on your wrist
 
@@ -79,6 +79,7 @@ node --test tests/
 - `src/pkjs/config_page.js` - the settings page
 - `resources/` - DejaVu Sans and its license, the launcher icon
 - `tests/` - tests for the phone side
+- `store/` - the appstore banner, screenshots, description and release notes
 
 ## Notes
 

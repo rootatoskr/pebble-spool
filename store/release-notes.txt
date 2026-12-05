@@ -1,0 +1,6 @@
+- A text too tall to show in full is cut at a line boundary, with a notice below it
+- If the watch does not confirm a transfer within 10 s, the phone asks for its state and sends the text again when needed
+- Broken saved data on the phone no longer keeps the settings page from opening
+- A text damaged on the watch is sent again from the phone by itself
+- Scrolling by screens always keeps the top line whole
+- The phone neither saves nor sends a text over 8000 bytes

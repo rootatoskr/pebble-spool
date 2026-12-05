@@ -6,7 +6,7 @@ alwaysApply: true
 
 Spool is a watchapp for Pebble Time 2 (emery) that shows texts pasted on the phone. It is written in C with the Pebble SDK; the phone side is PebbleKit JS. Current version – 1.5.2, change history – in `CHANGELOG.md`.
 
-Store: https://apps.repebble.com/14817aa6769140bda8a8f80d
+Store: https://apps.repebble.com/spool_14817aa6769140bda8a8f80d
 
 Talk to the user in Ukrainian. Code comments, variable names and commit messages are in English.
 
@@ -112,8 +112,12 @@ package.json - metadata, platforms, AppMessage keys, resources
 CHANGELOG.md - version history
 LICENSE - MIT
 AGENTS.md, CLAUDE.md - instructions for the coding agent
-.github/ - README banner
-screenshots/ - .pbw and store materials, not in the repository
+store/ - final store materials (banner, icons, screenshots, description, release notes), in git and public
+local/ - working files, ignored by git
+local/pbw/ - built releases, spool-X.Y.Z.pbw
+local/dev/ - working screenshots and logs
+local/src/ - design originals (banner, icon)
+local/store-old/ - store materials of earlier releases
 ```
 
 ## Commands
@@ -123,7 +127,7 @@ pebble build  # build
 pebble clean  # clean the build
 pebble install --emulator emery  # install into the Time 2 emulator
 pebble emu-app-config --emulator emery  # open the app settings page in the browser
-pebble screenshot --scale 6 --no-open screenshot.png
+pebble screenshot --scale 6 --no-open local/dev/screenshot.png
 pebble emu-button click select  # press a button
 pebble logs --emulator emery  # APP_LOG logs, until Ctrl-C
 node --test tests/  # phone code tests
@@ -138,7 +142,7 @@ Do not stop at a successful build.
 1. `pebble build` and `node --test tests/`
 2. `pebble install --emulator emery --logs` – wait for the app to start, check the logs, stop with Ctrl-C.
 3. `pebble emu-app-config --emulator emery` – paste a test text, save.
-4. `pebble screenshot --scale 6 --no-open screenshot.png` – look at the screenshot.
+4. `pebble screenshot --scale 6 --no-open local/dev/screenshot.png` – look at the screenshot.
 5. Check scrolling: `pebble emu-button click down --repeat 5`, then another screenshot.
 6. Check the font size: `pebble emu-button click select --duration 1000`, then a screenshot.
 7. Check persistence: close the app (`pebble emu-button click back --duration 2000`), open it again – the text and font must stay.
@@ -175,9 +179,15 @@ Do not keep `pebble logs` or `--logs` open on a real watch longer than needed: t
 ## Release
 
 - The version is in `package.json` (`version`), together with a section in `CHANGELOG.md`.
+- The version is always major.minor.0 – the patch part must stay 0; any release bumps minor or major; tags v1.3.1–v1.5.2 predate this rule and stay as they are; the next release is 1.6.0.
 - The tag `vX.Y.Z` (annotated, "Version X.Y.Z") is placed on the commit the `.pbw` was built from.
-- The `.pbw` (`screenshots/spool-X.Y.Z.pbw`) and store materials (screenshots, description, release notes, icons, banner) are in `screenshots/`, which is in `.gitignore`.
+- Final store materials live in store/: tracked in git and public, names without a version; an update overwrites the files; release-notes.txt holds the notes of the current release. The .pbw goes to local/pbw/spool-X.Y.Z.pbw; working files live in local/ (ignored).
+- Store materials: up to 5 screenshots 200×228 (GIF allowed) in `store/screenshots/`, banner 720×320 (`store/banner-720x320.png`), icons 80 and 144 (`store/icon-80.png`, `store/icon-144.png`), `store/description.txt`, `store/release-notes.txt`.
 - The user publishes manually through the Developer Dashboard (New Release). Only the user changes the app's visibility in the store.
+
+## Shell
+
+In this shell cp and mv are aliased to cp -iv / mv -iv and rm to trash-put; in scripts use command cp -f / command mv -f when overwriting.
 
 ## Git
 

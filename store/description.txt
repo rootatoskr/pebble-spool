@@ -1,0 +1,14 @@
+Spool – a cheat sheet on your wrist.
+
+Paste any text on your phone and read it on your Pebble Time 2, without taking your phone out. Made for sneaking notes into classes and exams.
+
+- Up to 5 texts, up to 8000 bytes each, each with its own name
+- Texts are stored on the watch: no phone needed while reading
+- Scroll by screen or smoothly, 4 text sizes (hold Select)
+- Remembers where you stopped in every text
+- Short press of Select instantly returns to the watchface
+- Optional clock and inverted colors
+- Latin, Cyrillic and Norwegian letters
+- No accounts, no internet, no cloud
+
+Pebble Time 2 only.
