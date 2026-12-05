@@ -1,8 +1,8 @@
 #include "text_window.h"
 
-#include "settings.h"
-#include "storage.h"
-#include "transfer.h"
+#include "../modules/settings.h"
+#include "../modules/storage.h"
+#include "../modules/transfer.h"
 
 #define TEXT_MARGIN 4
 // The progress indicator is a bar on the right edge with a gap between it and the text.

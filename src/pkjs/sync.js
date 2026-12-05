@@ -3,10 +3,10 @@
 
 var text = require('./text');
 
-// Keep in sync with ``STORAGE_TEXT_COUNT`` in ``src/c/storage.h``.
+// Keep in sync with ``STORAGE_TEXT_COUNT`` in ``src/c/modules/storage.h``.
 var SLOT_COUNT = 5;
 // The text sizes in pixels, smallest first; bit ``i`` of a size mask stands for SIZES[i].
-// Keep in sync with ``SETTINGS_SIZES`` in ``src/c/settings.c``.
+// Keep in sync with ``SETTINGS_SIZES`` in ``src/c/modules/settings.c``.
 var SIZES = [14, 18, 20, 24];
 var DEFAULT_MENU_SIZE = 18;
 // The queue item that stands for the appearance settings; texts are queued by slot number.

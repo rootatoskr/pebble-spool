@@ -1,9 +1,9 @@
 #include <pebble.h>
 
-#include "menu_window.h"
-#include "storage.h"
-#include "text_window.h"
-#include "transfer.h"
+#include "windows/menu_window.h"
+#include "modules/storage.h"
+#include "windows/text_window.h"
+#include "modules/transfer.h"
 
 static void prv_text_changed(int text) {
   menu_window_reload();

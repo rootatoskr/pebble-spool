@@ -1,10 +1,10 @@
-// Keep in sync with ``CHUNK_MAX_BYTES`` in ``src/c/transfer.c``.
+// Keep in sync with ``CHUNK_MAX_BYTES`` in ``src/c/modules/transfer.c``.
 var CHUNK_MAX_BYTES = 1000;
-// Keep in sync with ``STORAGE_MAX_TEXT_BYTES`` in ``src/c/storage.h``.
+// Keep in sync with ``STORAGE_MAX_TEXT_BYTES`` in ``src/c/modules/storage.h``.
 // With the largest font, 8000 bytes of Latin text is about 26500 pixels high,
 // and a layer on the watch cannot be taller than 32767.
 var MAX_TEXT_BYTES = 8000;
-// Keep in sync with ``STORAGE_NAME_MAX_BYTES`` in ``src/c/storage.h``.
+// Keep in sync with ``STORAGE_NAME_MAX_BYTES`` in ``src/c/modules/storage.h``.
 var NAME_MAX_BYTES = 32;
 
 // Turns pasted text into what the watch can show. The characters it keeps must be

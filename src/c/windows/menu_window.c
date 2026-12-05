@@ -1,7 +1,7 @@
 #include "menu_window.h"
 
-#include "settings.h"
-#include "storage.h"
+#include "../modules/settings.h"
+#include "../modules/storage.h"
 #include "text_window.h"
 
 #define ROW_MARGIN 6

@@ -67,12 +67,12 @@ node --test tests/
 
 ## Project layout
 
-- `src/c/pebble-spool.c` - entry point
-- `src/c/menu_window.c` - the menu of stored texts
-- `src/c/settings.c` - the appearance settings and the text sizes
-- `src/c/text_window.c` - a text: scrolling, font sizes, progress, notices
-- `src/c/storage.c` - texts and settings in persistent storage, migration
-- `src/c/transfer.c` - receiving texts and settings over AppMessage, status messages
+- `src/c/main.c` - entry point
+- `src/c/windows/menu_window.c` - the menu of stored texts
+- `src/c/windows/text_window.c` - a text: scrolling, font sizes, progress, notices
+- `src/c/modules/settings.c` - the appearance settings and the text sizes
+- `src/c/modules/storage.c` - texts and settings in persistent storage, migration
+- `src/c/modules/transfer.c` - receiving texts and settings over AppMessage, status messages
 - `src/pkjs/index.js` - sending texts, the copies in localStorage
 - `src/pkjs/sync.js` - which texts to send and in what order, message building
 - `src/pkjs/text.js` - text normalization, names, splitting into chunks

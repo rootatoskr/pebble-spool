@@ -36,12 +36,12 @@ Auto-scroll, Timeline, App Glance, touch – only on separate request.
 
 ### Watch (`src/c/`)
 
-- `pebble-spool.c` – entry point: storage initialization, menu and restoring the open text, AppMessage.
-- `menu_window.c` – text menu (DejaVu, because the system menu font has no Ukrainian letters), custom buttons to intercept Back.
-- `text_window.c` – text window: fonts, scrolling, snapping to a line, indicator, marks, 700 ms Select guard, reading position.
-- `settings.c` – appearance settings and text sizes.
-- `storage.c` – texts, settings and positions in persistent storage, migrations.
-- `transfer.c` – receiving texts and settings, status messages.
+- `main.c` – entry point: storage initialization, menu and restoring the open text, AppMessage.
+- `windows/menu_window.c` – text menu (DejaVu, because the system menu font has no Ukrainian letters), custom buttons to intercept Back.
+- `windows/text_window.c` – text window: fonts, scrolling, snapping to a line, indicator, marks, 700 ms Select guard, reading position.
+- `modules/settings.c` – appearance settings and text sizes.
+- `modules/storage.c` – texts, settings and positions in persistent storage, migrations.
+- `modules/transfer.c` – receiving texts and settings, status messages.
 
 ### Phone (`src/pkjs/`)
 
@@ -102,7 +102,9 @@ Schema number – 3, key 1.
 ## Project structure
 
 ```
-src/c/ - watch app code (C)
+src/c/ - watch app code (C): main.c, windows/, modules/
+src/c/windows/ - menu and text windows
+src/c/modules/ - settings, persistent storage, AppMessage transfer
 src/pkjs/ - phone code (PebbleKit JS)
 resources/ - fonts and launcher icon
 tests/ - phone code tests (Node.js)
