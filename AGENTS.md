@@ -90,6 +90,7 @@ Schema number – 3, key 1.
 - The phone is a Samsung S26 with Android. The Pebble app on Android runs PebbleKit JS in a hidden WebView. Before version 1.3 the phone was an iPhone, where PebbleKit JS runs in JavaScriptCore without `fetch` and DOM; the phone code still does not use them. On iPhone only early versions were checked: at step 0 about 3000 Cyrillic characters arrived in full. Before changing the phone code, read the guide about PebbleKit JS in the Pebble mobile app (find it in https://developer.repebble.com/llms.txt).
 - Verified on Samsung S26: the settings page as a data URI opens in the Pebble app, saving and editing texts work. Not verified on Android: a page with 5 full texts and the dark theme.
 - The emulator does not check the page in the Pebble app: `pebble emu-app-config` opens it in the computer's browser.
+- Scrolling by screens aligns the top visible line exactly to its top edge (src/c/windows/text_window.c, prv_offset_of_line / prv_align_to_line), so the top line is always whole. DejaVu glyphs are taller than the line step: descenders of the line above (y, g, р, у, д) reach 3–5 px into the next line, and accents of capitals (Ґ, Й, Ї) start 2 px below the line top, so the lines overlap vertically. After scrolling, those descenders show in the first few pixels under the status bar. This is expected, not an alignment bug; covering the strip would cut accents of the top line. Verified frames: local/dev/scroll-bug/.
 
 ## Platform and configuration
 
